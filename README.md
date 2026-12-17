@@ -42,7 +42,7 @@ python3 plugin/skills/proje-baslat/scripts/baslat.py \
   --ad veri-yapilari --dil python --tur takim --ders "BLM203 Veri Yapıları"
 ```
 
-`--dil` için `python`, `javascript`, `java` veya `c`, `--tur` için `bireysel` veya `takim` seçin. Varsayılan hedef proje adıyla aynı adlı alt dizindir. `--hedef DIZIN` ile yeni ya da boş bir dizin seçin. Proje adında ASCII harf, rakam, tire ve alt çizgi kullanılabilir.
+`--dil` için `python`, `javascript`, `java` veya `c`, `--tur` için `bireysel` veya `takim` seçin. Varsayılan hedef proje adıyla aynı adlı alt dizindir. `--hedef DIZIN` ile yeni ya da boş bir dizin seçin. Proje adı Türkçe olabilir (`--ad "Veri Yapıları Ödevi"`): README başlığında bu ad kalır, klasör ve paket adı ASCII’ye çevrilir (`veri-yapilari-odevi`).
 
 `--kuru` dosya listesini gösterir. Git varsa varsayılan olarak depo başlatılır ve Git kimliği uygunsa ilk commit oluşturulur. Git adımlarını atlamak için `--no-git` kullanın. Üretimden sonra proje README'sindeki kurulum, çalıştırma ve test adımlarını izleyin.
 

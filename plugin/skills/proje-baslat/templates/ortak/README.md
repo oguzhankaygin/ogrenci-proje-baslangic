@@ -1,4 +1,4 @@
-# {{ad}}
+# {{baslik}}
 
 **Ders:** {{ders}}  
 **Proje türü:** {{tur}}

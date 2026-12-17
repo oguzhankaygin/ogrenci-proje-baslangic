@@ -7,7 +7,7 @@ description: "Yeni ders veya takım projesi başlatmak için kullan. Tetikleyici
 
 Öğrencinin verdiği bilgileri kullan. Eksik olanları tek mesajda kısa sorularla öğren:
 
-1. Projenin adı ne? ASCII harf, rakam, tire ve alt çizgi kullanılabilir.
+1. Projenin adı ne? Türkçe harf ve boşluk kullanılabilir (“Veri Yapıları Ödevi”); betik README başlığında bu adı korur, klasör ve paket için ASCII ad üretir (`veri-yapilari-odevi`).
 2. Hangi dil kullanılacak? Python, JavaScript, Java veya C.
 3. Proje bireysel mi, takım projesi mi?
 4. Dersin kodu ve adı nedir? Bu bilgi isteğe bağlıdır.

@@ -135,10 +135,22 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(list(target.iterdir()), [])
 
     def test_invalid_names_are_rejected(self):
-        for name in ("", "../kac", "iki kelime", "ad/alt", "ad;komut"):
+        for name in ("", "../kac", "ad/alt", "ad;komut", "ad.", "  "):
             with self.subTest(name=name):
                 self.assertNotEqual(self.generate(name=name).returncode, 0)
         self.assertEqual(list(self.cwd.iterdir()), [])
+
+    def test_turkish_name_keeps_title_and_uses_ascii_folder(self):
+        result = self.generate(name="Veri Yapıları Ödevi", mode="takim")
+        self.assert_success(result)
+        self.assertIn("Klasör ve paket adı: veri-yapilari-odevi", result.stdout)
+        target = self.cwd / "veri-yapilari-odevi"
+        self.assertTrue(target.is_dir())
+        self.assertTrue((target / "src/ogr_veri_yapilari_odevi/__init__.py").is_file())
+        self.assertTrue((target / "README.md").read_text(encoding="utf-8").startswith("# Veri Yapıları Ödevi\n"))
+        self.assertTrue((target / "CLAUDE.md").read_text(encoding="utf-8").startswith("# Veri Yapıları Ödevi\n"))
+        result = self.run_command([sys.executable, "-m", "unittest"], target)
+        self.assert_success(result)
 
     def test_dry_run_lists_files_without_writing(self):
         result = self.generate(mode="takim", extra=("--hedef", "yeni/proje", "--git", "--kuru"))

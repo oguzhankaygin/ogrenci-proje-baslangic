@@ -1,4 +1,4 @@
-"""{{ad}} için örnek işlev."""
+"""{{baslik}} için örnek işlev."""
 
 
 def topla(a: int, b: int) -> int:

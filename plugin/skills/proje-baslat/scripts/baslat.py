@@ -51,10 +51,21 @@ def render(template, values):
     return PLACEHOLDER.sub(lambda match: values[match[1]], template)
 
 
+TURKCE = str.maketrans("çğıİöşüÇĞÖŞÜ", "cgiiosuCGOSU")
+
+
+def klasor_adi(ad):
+    """'Veri Yapıları Ödevi' → 'veri-yapilari-odevi' (klasör, paket ve Git için güvenli ad)."""
+    if re.fullmatch(r"[A-Za-z0-9_-]+", ad):
+        return ad
+    return re.sub(r"[^a-z0-9_]+", "-", ad.translate(TURKCE).lower()).strip("-_")
+
+
 def plan_files(args):
     package = "ogr_" + args.ad.lower().replace("-", "_")
     values = {
         "ad": args.ad,
+        "baslik": getattr(args, "baslik", args.ad),
         "paket": package,
         "ders": args.ders or "TODO",
         "tur": {"bireysel": "Bireysel", "takim": "Takım"}[args.tur],
@@ -131,8 +142,15 @@ def main():
     parser.add_argument("--kuru", action="store_true")
     args = parser.parse_args()
 
+    # Türkçe ad ("Veri Yapıları Ödevi") README başlığında kalır; klasör ve paket için ASCII ad üretilir.
+    if not re.fullmatch(r"[^\W_]+(?:[ _-]+[^\W_]+)*", args.ad.strip()) or len(args.ad) > 80:
+        parser.error("Proje adı harf, rakam, boşluk, tire ve alt çizgiden oluşmalı (en fazla 80 karakter).")
+    args.baslik = " ".join(args.ad.split())
+    args.ad = klasor_adi(args.ad)
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.ad):
-        parser.error("Proje adı yalnızca ASCII harf, rakam, tire ve alt çizgi içerebilir.")
+        parser.error("Proje adından klasör adı üretilemedi; Latin harfleri veya rakam kullanın.")
+    if args.ad != args.baslik:
+        print(f"Klasör ve paket adı: {args.ad}")
     if args.ders and args.ders.splitlines() != [args.ders]:
         parser.error("Ders adı tek satır olmalıdır.")
 

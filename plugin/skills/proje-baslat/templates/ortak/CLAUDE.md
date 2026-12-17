@@ -1,4 +1,4 @@
-# {{ad}}
+# {{baslik}}
 
 Komutları proje kökünde çalıştır.
 
